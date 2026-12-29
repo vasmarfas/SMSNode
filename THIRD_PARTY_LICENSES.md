@@ -2,6 +2,16 @@
 
 The following components have their own licenses. The components included depend on the platform and build.
 
+## Desktop Java runtime
+
+Desktop installers include a Java runtime built with jlink and jpackage. Official CI builds use Eclipse Temurin 17 on Windows and Linux and Temurin 21 on macOS. Copyright Oracle and/or its affiliates and the Eclipse Adoptium contributors. The runtime has its own [GPL version 2](licenses/GPL-2.0.txt) and [Classpath Exception](licenses/Classpath-exception-2.0.txt). See the legal directory of the installed runtime for the licenses of individual components.
+
+For releases with source bundles, download the matching jvm-sources archive from [GitHub Releases](https://github.com/vasmarfas/SMSNode/releases). It includes the JDK version, source archive, checksum and packaging configuration.
+
+### Written offer for the Java runtimes
+
+For at least three years after each distribution of a SMSNode binary that includes one of these Java runtimes, vasmarfas offers any third party a complete machine-readable copy of the corresponding source code for the exact runtime distributed, including any modifications and the scripts used to control compilation and installation. This offer is made under section 3(b) of GPL version 2. The source will be supplied under sections 1 and 2 of that license on a medium customarily used for software interchange, for no more than the cost of physically distributing it. Email [admin@vasmarfas.com](mailto:admin@vasmarfas.com) with the SMSNode version, platform and package name to identify the build.
+
 ## Apache License 2.0
 
 See [Apache-2.0.txt](Apache-2.0.txt) for the full text.

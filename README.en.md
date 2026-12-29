@@ -75,6 +75,9 @@ Commercial use and redistribution require prior written permission. This include
 
 To request an exception, such as reuse with attribution, or a commercial license, open an [issue](https://github.com/vasmarfas/SMSNode/issues) or email [admin@vasmarfas.com](mailto:admin@vasmarfas.com). [Third-party licenses](THIRD_PARTY_LICENSES.md) apply separately.
 
+For desktop builds, see the [Java source offer](THIRD_PARTY_LICENSES.md#written-offer-for-the-java-runtimes). Release workflows package the matching JDK sources with tools/release/runtime_sources.py.
+Changes to the legal pages, download page or licenses on main trigger wasm_gh_pages.yml to publish the full web build to GitHub Pages.
+
 ## Contributions
 
 Pull requests are welcome. You can fork the repository to prepare changes. You retain authorship and receive credit in the commit history and [contributors list](https://github.com/vasmarfas/SMSNode/graphs/contributors). Under section 5 of the [license](LICENSE), the maintainer may modify, use commercially, relicense and sublicense your contribution.

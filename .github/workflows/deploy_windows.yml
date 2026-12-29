@@ -120,11 +120,16 @@ jobs:
           # Pass the MSIX path to next step
           echo "MSIX_PATH=$msixOut" >> $env:GITHUB_ENV
 
+      - name: Bundle the Java sources
+        shell: bash
+        run: python3 tools/release/runtime_sources.py "$JAVA_HOME/release" "composeApp/build/compose/binaries/main/sources/jvm-sources-windows.tar.gz"
+
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
           name: windows-release
           path: |
+            composeApp/build/compose/binaries/main/sources/*.tar.gz
             composeApp/build/compose/binaries/main/msi/*.msi
             composeApp/build/compose/binaries/main/msix/*.msix
 

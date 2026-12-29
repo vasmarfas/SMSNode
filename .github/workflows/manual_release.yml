@@ -206,12 +206,17 @@ jobs:
           $msixOut = "$PWD\composeApp\build\compose\binaries\main\msix\SMSNode-$versionName.msix"
           & $makeappx.FullName pack /d $appDir /p $msixOut /o
 
+      - name: Bundle the Java sources
+        shell: bash
+        run: python3 tools/release/runtime_sources.py "$JAVA_HOME/release" "composeApp/build/compose/binaries/main/sources/jvm-sources-windows.tar.gz"
+
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
           name: windows-release
           if-no-files-found: warn
           path: |
+            composeApp/build/compose/binaries/main/sources/*.tar.gz
             composeApp/build/compose/binaries/main/msi/*.msi
             composeApp/build/compose/binaries/main/msix/*.msix
 
@@ -245,12 +250,17 @@ jobs:
           APP_VERSION_CODE: ${{ github.run_number }}
         run: ./gradlew :composeApp:packageDeb :composeApp:packageRpm
 
+      - name: Bundle the Java sources
+        shell: bash
+        run: python3 tools/release/runtime_sources.py "$JAVA_HOME/release" "composeApp/build/compose/binaries/main/sources/jvm-sources-linux.tar.gz"
+
       - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
         with:
           name: linux-release
           if-no-files-found: warn
           path: |
+            composeApp/build/compose/binaries/main/sources/*.tar.gz
             composeApp/build/compose/binaries/main/deb/*.deb
             composeApp/build/compose/binaries/main/rpm/*.rpm
 
@@ -345,12 +355,17 @@ jobs:
             exit 1
           }
 
+      - name: Bundle the Java sources
+        shell: bash
+        run: python3 tools/release/runtime_sources.py "$JAVA_HOME/release" "composeApp/build/compose/binaries/main/sources/jvm-sources-macos.tar.gz"
+
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
         with:
           name: macos-release
           if-no-files-found: warn
           path: |
+            composeApp/build/compose/binaries/main/sources/*.tar.gz
             composeApp/build/compose/binaries/main/dmg/*.dmg
             composeApp/build/compose/binaries/main/pkg/*.pkg
 
@@ -480,7 +495,9 @@ jobs:
     name: Publish to GitHub Releases
     runs-on: ubuntu-latest
     needs: [build_android, build_windows, build_linux, build_macos, build_wasm, build_ios]
-    if: ${{ always() && inputs.publish_github == true }}
+    if: >-
+      ${{ !cancelled() && inputs.publish_github && needs.build_windows.result == 'success' &&
+          needs.build_linux.result == 'success' && (!inputs.publish_macos || needs.build_macos.result == 'success') }}
     permissions:
       contents: write
     steps:
@@ -488,13 +505,17 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: all-artifacts
-        continue-on-error: true
 
-      - name: List artifacts (debug)
-        run: ls -R all-artifacts || echo "No artifacts found"
+      - name: Check Java source bundles
+        run: |
+          platforms="windows linux"
+          if [ "${{ inputs.publish_macos }}" = true ]; then platforms="$platforms macos"; fi
+          for os in $platforms; do
+            test -s "all-artifacts/$os-release/sources/jvm-sources-$os.tar.gz"
+          done
 
       - name: Publish Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ inputs.version_name }}
           name: Release ${{ inputs.version_name }}
@@ -503,6 +524,9 @@ jobs:
           files: |
             all-artifacts/android-release/**/*.apk
             all-artifacts/android-release/**/*.aab
+            all-artifacts/windows-release/**/jvm-sources-*.tar.gz
+            all-artifacts/linux-release/**/jvm-sources-*.tar.gz
+            all-artifacts/macos-release/**/jvm-sources-*.tar.gz
             all-artifacts/windows-release/**/*.msi
             all-artifacts/windows-release/**/*.msix
             all-artifacts/linux-release/**/*.deb

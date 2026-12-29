@@ -119,6 +119,7 @@ val syncCommonComposeResources = tasks.register<Sync>("syncCommonComposeResource
         into("files")
         rename("^LICENSE$", "LICENSE.txt")
     }
+    from(rootProject.file("licenses")) { into("files/licenses") }
     from("src/webMain/resources") {
         include("terms.html", "privacy.html")
         into("files")
@@ -168,8 +169,21 @@ dependencies {
     debugImplementation(libs.compose.uiTooling)
 }
 
+tasks.matching { it.name == "createDistributable" }.configureEach {
+    val app = layout.buildDirectory.dir("compose/binaries/main/app")
+    doLast {
+        val runtime = app.get().asFile.resolve(when {
+            System.getProperty("os.name").startsWith("Mac") -> "SMSNode.app/Contents/runtime/Contents/Home"
+            System.getProperty("os.name").startsWith("Windows") -> "SMSNode/runtime"
+            else -> "SMSNode/lib/runtime"
+        })
+        check(runtime.resolve("legal/java.base/LICENSE").isFile) { "Missing Java license in $runtime" }
+    }
+}
+
 compose.desktop {
     application {
+        javaHome = System.getenv("JAVA_HOME") ?: System.getProperty("java.home")
         mainClass = "com.vasmarfas.smsnode.MainKt"
 
         nativeDistributions {

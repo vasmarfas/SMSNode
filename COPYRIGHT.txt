@@ -1,0 +1,3 @@
+SMSNode
+Copyright (c) 2026 vasmarfas
+https://github.com/vasmarfas/SMSNode

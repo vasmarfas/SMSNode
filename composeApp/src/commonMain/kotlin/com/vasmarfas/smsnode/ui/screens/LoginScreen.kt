@@ -1,8 +1,6 @@
 package com.vasmarfas.smsnode.ui.screens
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -29,10 +29,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.vasmarfas.smsnode.getPlatform
 import com.vasmarfas.smsnode.ui.components.NetworkErrorView
+import com.vasmarfas.smsnode.ui.components.LegalDocuments
 import com.vasmarfas.smsnode.ui.viewmodel.AppViewModel
 import com.vasmarfas.smsnode.ui.viewmodel.LoginResult
 import org.jetbrains.compose.resources.stringResource
@@ -42,21 +42,14 @@ import smsnode.composeapp.generated.resources.login_btn
 import smsnode.composeapp.generated.resources.login_title
 import smsnode.composeapp.generated.resources.open_offline_demo_btn
 import smsnode.composeapp.generated.resources.password
-import smsnode.composeapp.generated.resources.privacy_policy
 import smsnode.composeapp.generated.resources.register_btn
 import smsnode.composeapp.generated.resources.server_address
 import smsnode.composeapp.generated.resources.server_address_hint
-import smsnode.composeapp.generated.resources.terms_of_use
 import smsnode.composeapp.generated.resources.username
 
 private const val REVIEW_DEMO_URL = "https://demo.smsnode.vasmarfas.com"
 private const val REVIEW_DEMO_USERNAME = "demo"
 private const val REVIEW_DEMO_PASSWORD = "demo"
-
-
-private const val PRIVACY_POLICY_URL = "https://vasmarfas.github.io/SMSNode/privacy.html"
-private const val TERMS_OF_USE_URL = "https://vasmarfas.github.io/SMSNode/terms.html"
-
 
 @Composable
 fun LoginScreen(
@@ -94,6 +87,7 @@ fun LoginScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -202,37 +196,7 @@ fun LoginScreen(
                     }
                 }
 
-                Spacer(Modifier.weight(1f))
-
-                // Policy and Terms
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Row(
-                        modifier = Modifier.padding(bottom = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.privacy_policy),
-                            style = MaterialTheme.typography.bodySmall.copy(textDecoration = TextDecoration.Underline),
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable { getPlatform().openUrl(PRIVACY_POLICY_URL) }
-                        )
-                        Text(
-                            text = " & ",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 4.dp)
-                        )
-                        Text(
-                            text = stringResource(Res.string.terms_of_use),
-                            style = MaterialTheme.typography.bodySmall.copy(textDecoration = TextDecoration.Underline),
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable { getPlatform().openUrl(TERMS_OF_USE_URL) }
-                        )
-                    }
-                }
+                LegalDocuments()
             }
         }
     }

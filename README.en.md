@@ -65,6 +65,22 @@ Implemented with Kotlin Multiplatform (Compose Multiplatform):
 
 References: [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html), [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform).
 
+## License
+
+Copyright (c) 2026 vasmarfas
+
+The [vasmarfas Personal Use License 1.0](LICENSE) allows free personal, noncommercial use and private modifications. Only the maintainer may publish SMSNode in app stores. Official builds are for personal, noncommercial use by default.
+
+Commercial use and redistribution require prior written permission. This includes offering a public fork as a separate product or distributing a rebranded build, port or rewrite derived from SMSNode.
+
+To request an exception, such as reuse with attribution, or a commercial license, open an [issue](https://github.com/vasmarfas/SMSNode/issues) or email [admin@vasmarfas.com](mailto:admin@vasmarfas.com). [Third-party licenses](THIRD_PARTY_LICENSES.md) apply separately.
+
+## Contributions
+
+Pull requests are welcome. You can fork the repository to prepare changes. You retain authorship and receive credit in the commit history and [contributors list](https://github.com/vasmarfas/SMSNode/graphs/contributors). Under section 5 of the [license](LICENSE), the maintainer may modify, use commercially, relicense and sublicense your contribution.
+
+Submitting a PR means you accept section 5. Confirm this in the PR template. No separate form is needed. For a patch in an issue, identify the code you want included and explicitly agree in writing to submit it under section 5.
+
 ## Disclaimer
 
 This software was developed for educational and research purposes as part of a graduation thesis and is provided "as is", without warranties of any kind, express or implied. The author is not liable for any direct or indirect damage arising from the use of, or inability to use, the software.

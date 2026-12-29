@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -15,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.vasmarfas.smsnode.data.session.SessionManager
+import com.vasmarfas.smsnode.ui.components.LegalDocuments
 import com.vasmarfas.smsnode.ui.viewmodel.AppViewModel
 import org.jetbrains.compose.resources.stringResource
 import smsnode.composeapp.generated.resources.*
@@ -32,7 +35,7 @@ fun ProfileScreen(
     val isAdmin = sessionManager.isAdmin
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-        Column(Modifier.fillMaxWidth().padding(24.dp)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp)) {
             Text(stringResource(Res.string.profile_tab), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(16.dp))
             user?.let { u ->
@@ -74,6 +77,7 @@ fun ProfileScreen(
             }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.logout))
             }
+            LegalDocuments()
         }
     }
 }

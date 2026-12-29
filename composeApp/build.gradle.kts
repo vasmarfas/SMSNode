@@ -1,6 +1,9 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.io.FilterReader
+import java.io.Reader
+import java.io.StringReader
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -98,6 +101,38 @@ kotlin {
     }
 }
 
+class LegalTextReader(source: Reader) : FilterReader(
+    StringReader(
+        source.use { it.readText() }
+            .substringAfter("<body>")
+            .substringBefore("</body>")
+            .replace(Regex("<[^>]+>"), "")
+            .trimIndent()
+            .lines()
+            .joinToString("\n\n", postfix = "\n")
+    )
+)
+
+val syncCommonComposeResources = tasks.register<Sync>("syncCommonComposeResources") {
+    from("src/commonMain/composeResources")
+    from(rootProject.files("LICENSE", "COPYRIGHT.txt", "THIRD_PARTY_LICENSES.md", "Apache-2.0.txt")) {
+        into("files")
+        rename("^LICENSE$", "LICENSE.txt")
+    }
+    from("src/webMain/resources") {
+        include("terms.html", "privacy.html")
+        into("files")
+        rename("(.+)[.]html", "$1.txt")
+        filteringCharset = "UTF-8"
+        filter(LegalTextReader::class.java)
+    }
+    into(layout.buildDirectory.dir("generated/commonComposeResources"))
+}
+
+compose.resources {
+    customDirectory("commonMain", layout.dir(syncCommonComposeResources.map { it.destinationDir }))
+}
+
 android {
     namespace = "com.vasmarfas.smsnode"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
@@ -108,11 +143,6 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = System.getenv("APP_VERSION_CODE")?.toIntOrNull() ?: 6
         versionName = System.getenv("APP_VERSION_NAME") ?: "1.1.0"
-    }
-    packaging {
-        resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-        }
     }
     signingConfigs {
         create("release") {
@@ -145,6 +175,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Pkg, TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "SMSNode"
+            licenseFile.set(rootProject.file("LICENSE"))
             packageVersion = System.getenv("APP_VERSION_NAME") ?: "1.0.0"
 
             macOS {

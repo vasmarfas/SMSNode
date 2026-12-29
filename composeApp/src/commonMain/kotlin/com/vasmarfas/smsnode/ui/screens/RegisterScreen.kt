@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.vasmarfas.smsnode.ui.components.LegalDocuments
 import com.vasmarfas.smsnode.ui.viewmodel.AppViewModel
 import com.vasmarfas.smsnode.ui.viewmodel.RegisterUiResult
 
@@ -32,14 +35,9 @@ import androidx.compose.material3.Surface
 import org.jetbrains.compose.resources.stringResource
 import smsnode.composeapp.generated.resources.*
 
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
-import com.vasmarfas.smsnode.getPlatform
 import com.vasmarfas.smsnode.ui.components.NetworkErrorView
-
-private const val PRIVACY_POLICY_URL = "https://vasmarfas.github.io/SMSNodeProject/privacy.html"
-private const val TERMS_OF_USE_URL = "https://vasmarfas.github.io/SMSNodeProject/terms.html"
 
 @Composable
 fun RegisterScreen(
@@ -78,6 +76,7 @@ fun RegisterScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -169,37 +168,7 @@ fun RegisterScreen(
                     Text(stringResource(Res.string.back))
                 }
 
-                Spacer(Modifier.weight(1f))
-
-                // Policy and Terms
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Row(
-                        modifier = Modifier.padding(bottom = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.privacy_policy),
-                            style = MaterialTheme.typography.bodySmall.copy(textDecoration = TextDecoration.Underline),
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable { getPlatform().openUrl(PRIVACY_POLICY_URL) }
-                        )
-                        Text(
-                            text = " & ",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 4.dp)
-                        )
-                        Text(
-                            text = stringResource(Res.string.terms_of_use),
-                            style = MaterialTheme.typography.bodySmall.copy(textDecoration = TextDecoration.Underline),
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable { getPlatform().openUrl(TERMS_OF_USE_URL) }
-                        )
-                    }
-                }
+                LegalDocuments()
             }
         }
     }
